@@ -1,0 +1,547 @@
+/* ===================== 🌹 GLOBAL STYLES ===================== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(-45deg, #ffe4e1, #fff0f5, #ffc0cb, #ffb6c1);
+  background-size: 400% 400%;
+  animation: gradientFlow 18s ease infinite;
+  color: #4a2c2a;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Headings */
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  color: #b22222;
+  margin: 20px 0;
+}
+
+.subtitle {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.5rem;
+  text-align: center;
+  color: #8b0000;
+}
+
+/* ===================== 🌑 INTRO SCREEN ===================== */
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 1s ease;
+}
+
+.intro-rose {
+  font-size: 6rem;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+#accept-rose {
+  margin-top: 20px;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  background: #b22222;
+  color: #fff;
+}
+
+#accept-rose:hover {
+  background: #8b0000;
+}
+
+/* ===================== 🌹 HERO ===================== */
+#hero {
+  padding: 100px 20px 60px;
+  text-align: center;
+}
+
+#music-toggle {
+  margin-top: 20px;
+  padding: 10px 22px;
+  border: none;
+  background: #b22222;
+  color: #fff;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* ===================== 💌 LOVE LETTER ===================== */
+#love-letter {
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Letter box */
+.letter-box {
+  width: 200px;
+  height: 120px;
+  background: #ffb6c1;
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.letter-box:hover {
+  transform: scale(1.05);
+}
+
+.letter-preview {
+  font-family: 'Great Vibes', cursive;
+  color: #fff;
+  font-size: 1.6rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+/* Popup overlay */
+.letter-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Letter content */
+.letter-content {
+  background: #fff;
+  padding: 30px 25px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+/* Close button (inside letter, no overlap) */
+.close-letter {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 1.8rem;
+  color: #b22222;
+  cursor: pointer;
+}
+
+
+/* ===================== 🌹 ROSE GARDEN ===================== */
+#rose-garden {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.rose-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.rose-card {
+  background: #fff0f5;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rose-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.rose-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* ===================== 🚫 MODAL FIX ===================== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 3000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  text-align: center;
+  animation: zoomIn 0.4s ease;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #b22222;
+}
+
+/* ===================== 🖼️ GALLERY ===================== */
+#gallery {
+  padding: 60px 20px 40px; /* reduced bottom padding */
+}
+
+.gallery-grid {
+  column-count: 3;
+  column-gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.gallery-item {
+  width: 100%;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: block;
+  break-inside: avoid;
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  animation: fadeZoom 0.8s ease forwards;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05); 
+  filter: brightness(1.1);
+}
+
+/* ===================== 💖 EXTRAS ===================== */
+#extras {
+  text-align: center;
+  padding-bottom: 40px; /* reduced padding */
+}
+
+/* ===================== 💖 QUIZ ===================== */
+#quiz {
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Each question container */
+.quiz-question {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 25px;
+}
+
+/* Question text */
+.quiz-question p {
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #8b2c3a;
+}
+
+/* Options / buttons */
+.quiz-option {
+  width: 100%;
+  max-width: 280px;
+  margin: 8px 0;
+  padding: 12px 24px;
+  border-radius: 25px;
+  background: #db7093;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  font-size: 1rem;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.quiz-option:hover {
+  transform: scale(1.05);
+  background: #b22222;
+}
+
+/* Quiz result styling */
+#quiz-result {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: #8b0000;
+  animation: fadeIn 0.5s ease;
+}
+
+/* Fade in animation for result */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+#love-counter-section {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+#love-counter {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8rem;
+  color: #b22222;
+  display: block;
+  margin-bottom: 10px;
+}
+
+#love-message {
+  font-size: 1rem;
+  color: #8b0000;
+  font-style: italic;
+}
+
+/* ===================== ❤️ FLOATING HEARTS ===================== */
+.heart {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  animation: floatUp 8s linear infinite;
+}
+
+.heart::before {
+  content: "❤️";
+  font-size: 15px; /* match original size */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+/* ===================== ✨ ANIMATIONS ===================== */
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ffb6c1; }
+  to { text-shadow: 0 0 30px #b22222; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeZoom {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 0; }
+  100% { transform: translateY(-10vh); opacity: 0.8; }
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===================== 📱 RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+  .gallery-grid { column-count: 2; }
+}
+
+@media (max-width: 768px) {
+  /* Hide grid, show carousel */
+  .gallery-grid { display: none; }
+  .gallery-carousel { 
+    display: block; 
+    overflow: hidden; 
+    position: relative; 
+    width: 100%; 
+    max-width: 100%; 
+    margin: auto;
+  }
+
+  .carousel-track { 
+    display: flex; 
+    transition: transform 0.5s ease-in-out; 
+    width: 100%; 
+  }
+  .carousel-item:hover { transform: scale(1.02); }
+
+.carousel-item {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 350px; /* adjust as needed */
+  object-fit: contain; /* show full image without cropping */
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform 0.4s ease;
+}
+
+
+  .carousel-thumbnails {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .carousel-thumbnails .thumb {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+  }
+
+  .carousel-thumbnails .thumb.active {
+    opacity: 1;
+    border: 2px solid #b22222;
+  }
+  /* Lightbox animation */ #lightbox img { animation: popupZoom 0.5s ease; } 
+  @keyframes popupZoom { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  /* --- Love Counter --- */
+  #love-counter-section {
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  #love-counter {
+    font-size: 1.8rem;
+    color: #b22222;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  #love-message {
+    font-size: 1rem;
+    color: #8b0000;
+    font-style: italic;
+  }
+
+  /* --- Valentine Timeline --- */
+  #valentine-timeline {
+    padding: 40px 20px;
+  }
+
+.timeline-grid { 
+  display: flex; 
+  justify-content: center;
+  gap: 20px; flex-wrap: wrap; 
+  max-width: 900px; 
+  margin: auto;
+ }
+
+  .timeline-card {
+    background: #ffe4e1; 
+    border-radius: 12px; 
+    padding: 20px; 
+    min-width: 120px; 
+    text-align: center; 
+    font-size: 1rem;
+     cursor: pointer; 
+    transition: transform 0.3s ease;
+  }
+
+  .timeline-card:hover {
+    transform: scale(1.05);
+  }
+
+  .timeline-card.locked {
+    filter: blur(3px);
+    background: #ddd;
+    color: #999;
+    cursor: not-allowed;
+  }
+
+  .timeline-card.active {
+    filter: none;
+    background: #ffb6c1;
+    color: #4a2c2a;
+    font-weight: bold;
+  }
+
+  /* --- Modal Adjustments --- */
+  .modal-content {
+    width: 90%;
+    max-width: 350px;
+    padding: 20px;
+  }
+}
+/* Desktop Valentine Timeline */
+#valentine-timeline {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.timeline-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: 900px;
+  margin: auto;
+}
+
+.timeline-card {
+  background: #ffe4e1;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 120px;
+  text-align: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.timeline-card:hover {
+  transform: scale(1.05);
+}
+
+.timeline-card.locked {
+  filter: blur(3px);
+  background: #ddd;
+  color: #999;
+}
+
+.timeline-card.active {
+  background: #ffb6c1;
+  color: #4a2c2a;
+  font-weight: bold;
+}

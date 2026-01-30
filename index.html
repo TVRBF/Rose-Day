@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Rose Day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 🌑 Intro Screen -->
+  <section id="intro-screen">
+    <div class="intro-rose">🌹</div>
+    <button id="accept-rose">Accept the Rose</button>
+  </section>
+
+  <!-- 🌹 Hero Section -->
+  <section id="hero">
+    <h1>Happy Rose Day, My Love 🌹</h1>
+    <p class="subtitle">Every petal whispers my love for you, today and forever.</p>
+    <button id="music-toggle">🎵 Play/Stop Music</button>
+  </section>
+
+  <!-- 💌 Love Letter -->
+  <section id="love-letter">
+    <div class="letter-box">
+      <div class="letter-preview">💌 Click to Open Your Letter</div>
+    </div>
+    <div class="letter-popup">
+      <span class="close-letter">&times;</span>
+      <div class="letter-content"></div>
+    </div>
+  </section>
+
+  <!-- 🌹 Rose Garden -->
+  <section id="rose-garden">
+    <h2>Romantic Rose Garden</h2>
+    <div class="rose-card-grid">
+      <div class="rose-card" data-meaning="Red Rose" data-message="Passion that never fades.">
+        <img src="red.jpg" alt="Red Rose">
+        <p>Red Rose</p>
+      </div>
+      <div class="rose-card" data-meaning="White Rose" data-message="Pure love, eternal and true.">
+        <img src="white.jpg" alt="White Rose">
+        <p>White Rose</p>
+      </div>
+      <div class="rose-card" data-meaning="Yellow Rose" data-message="You are my sunshine.">
+        <img src="yello.jpg" alt="Yellow Rose">
+        <p>Yellow Rose</p>
+      </div>
+      <div class="rose-card" data-meaning="Pink Rose" data-message="Gentle admiration and joy.">
+        <img src="pink.jpg" alt="Pink Rose">
+        <p>Pink Rose</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rose Modal -->
+  <div id="rose-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="rose-meaning"></h3>
+      <p id="rose-message"></p>
+    </div>
+  </div>
+
+  <!-- 💝 Valentine’s Week Timeline -->
+  <section id="valentine-timeline">
+    <h2>Valentine’s Week</h2>
+    <div class="timeline-grid">
+      <div class="timeline-card locked" data-day="Rose Day">🌹 Rose Day</div>
+      <div class="timeline-card locked" data-day="Propose Day">💍 Propose Day</div>
+      <div class="timeline-card locked" data-day="Chocolate Day">🍫 Chocolate Day</div>
+      <div class="timeline-card locked" data-day="Teddy Day">🧸 Teddy Day</div>
+      <div class="timeline-card locked" data-day="Promise Day">🤝 Promise Day</div>
+      <div class="timeline-card locked" data-day="Hug Day">🤗 Hug Day</div>
+      <div class="timeline-card locked" data-day="Valentine’s Day">❤️ Valentine’s Day</div>
+    </div>
+  </section>
+
+  <!-- Timeline Modal -->
+  <div id="timeline-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="timeline-day"></h3>
+      <p id="timeline-message"></p>
+    </div>
+  </div>
+
+  <!-- 🖼️ Memories Gallery -->
+  <section id="gallery">
+    <h2>Our Memories</h2>
+    <!-- Desktop Grid -->
+    <div class="gallery-grid">
+      <img src="rose1.jpeg" alt="Couple 1" class="gallery-item" data-caption="A walk among roses.">
+      <img src="rose2.jpeg" alt="Couple 2" class="gallery-item" data-caption="Smiles brighter than sunshine.">
+      <img src="rose3.jpeg" alt="Couple 3" class="gallery-item" data-caption="Holding hands forever.">
+      <img src="rose4.jpeg" alt="Couple 4" class="gallery-item" data-caption="Whispers of love.">
+      <img src="rose5.jpeg" alt="Couple 5" class="gallery-item" data-caption="Moments frozen in time.">
+      <img src="rose6.jpeg" alt="Couple 6" class="gallery-item" data-caption="Our laughter, our love.">
+      <img src="rose7.jpeg" alt="Couple 7" class="gallery-item" data-caption="Our laughter, our love.">
+      <img src="rose8.jpeg" alt="Couple 8" class="gallery-item" data-caption="Our laughter, our love.">
+      <img src="rose9.jpeg" alt="Couple 9" class="gallery-item" data-caption="Our laughter, our love.">
+      <img src="rose10.jpeg" alt="Couple 10" class="gallery-item" data-caption="Our laughter, our love.">
+      <img src="rose11.jpeg" alt="Couple 11" class="gallery-item" data-caption="Our laughter, our love.">
+    </div>
+    <!-- Mobile Carousel -->
+    <div class="gallery-carousel">
+      <div class="carousel-track">
+        <img src="rose1.jpeg" alt="Couple 1" class="carousel-item">
+        <img src="rose2.jpeg" alt="Couple 2" class="carousel-item">
+        <img src="rose3.jpeg" alt="Couple 3" class="carousel-item">
+        <img src="rose4.jpeg" alt="Couple 4" class="carousel-item">
+        <img src="rose5.jpeg" alt="Couple 5" class="carousel-item">
+        <img src="rose6.jpeg" alt="Couple 6" class="carousel-item">
+        <img src="rose7.jpeg" alt="Couple 7" class="carousel-item">
+        <img src="rose8.jpeg" alt="Couple 8" class="carousel-item">
+        <img src="rose9.jpeg" alt="Couple 9" class="carousel-item">
+        <img src="rose10.jpeg" alt="Couple 10" class="carousel-item">
+        <img src="rose11.jpeg" alt="Couple 11" class="carousel-item">
+      </div>
+      <div class="carousel-thumbnails">
+        <img src="rose1.jpeg" alt="Couple 1" class="thumb">
+        <img src="rose2.jpeg" alt="Couple 2" class="thumb">
+        <img src="rose3.jpeg" alt="Couple 3" class="thumb">
+        <img src="rose4.jpeg" alt="Couple 4" class="thumb">
+        <img src="rose5.jpeg" alt="Couple 5" class="thumb">
+        <img src="rose6.jpeg" alt="Couple 6" class="thumb">
+        <img src="rose7.jpeg" alt="Couple 7" class="thumb">
+        <img src="rose8.jpeg" alt="Couple 8" class="thumb">
+        <img src="rose9.jpeg" alt="Couple 9" class="thumb">
+        <img src="rose10.jpeg" alt="Couple 10" class="thumb">
+        <img src="rose11.jpeg" alt="Couple 11" class="thumb">
+      </div>
+    </div>
+  </section>
+
+  <!-- 🎮 Trivia Quiz -->
+  <section id="quiz-section">
+    <h2>Love Trivia Quiz</h2>
+    <div id="quiz">
+      <p>Answer these questions to prove your love 💖</p>
+      <div class="quiz-question">
+        <p>What is my favorite flower?</p>
+        <button class="quiz-option" data-correct="true">Rose</button>
+                <button class="quiz-option">Lily</button>
+        <button class="quiz-option">Tulip</button>
+      </div>
+      <div class="quiz-question">
+        <p>Which day comes first in Valentine’s week?</p>
+        <button class="quiz-option" data-correct="true">Rose Day</button>
+        <button class="quiz-option">Chocolate Day</button>
+        <button class="quiz-option">Promise Day</button>
+      </div>
+      <div id="quiz-result"></div>
+    </div>
+  </section>
+
+  <!-- ❤️ Love Counter -->
+  <section id="love-counter-section">
+    <h2>Our Love Journey</h2>
+    <div id="love-counter"></div>
+    <div id="love-message"></div>
+  </section>
+
+  <!-- Floating Hearts will be injected via JS -->
+  <script src="script.js"></script>
+</body>
+</html>
